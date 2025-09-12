@@ -14,7 +14,7 @@ A React Native TypeScript application implementing a product catalog with clean 
 
 ```bash
 # Clone and install
-git clone <repository-url>
+git clone [<repository-url>](https://github.com/Hedriel/modak-challenge.git)
 cd modak-challenge
 npm install
 
