@@ -12,5 +12,4 @@ export interface DomainProduct {
   thumbnail: string;
   images: string[];
   availabilityStatus: string;
-  // Simplified domain model - essential fields for UI
 }
