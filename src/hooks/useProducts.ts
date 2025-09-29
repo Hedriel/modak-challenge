@@ -94,6 +94,12 @@ export function useProducts(filters?: FilterOptions) {
     const { search, categories, ...otherFilters } = filters;
     let filtered = [...allProducts];
 
+    if (search && search.trim()) {
+      const searchTerm = search.toLowerCase();
+      filtered = filtered.filter((product) =>
+        (product?.title?.toLowerCase() || "").includes(searchTerm)
+      );
+    }
     // Apply category filter as additional safety check
     // Even though API should return correct products, validate with product.category
     if (categories && categories.length > 0) {
@@ -101,15 +107,6 @@ export function useProducts(filters?: FilterOptions) {
       filtered = filtered.filter(
         (product) => product.category === selectedCategory
       );
-
-      // Apply local search filter ONLY when there's a category selected
-      // Only search in product title
-      if (search && search.trim()) {
-        const searchTerm = search.toLowerCase();
-        filtered = filtered.filter((product) =>
-          (product.title?.toLowerCase() || "").includes(searchTerm)
-        );
-      }
     }
 
     // If no category is selected, allProducts already contains the correct data:
