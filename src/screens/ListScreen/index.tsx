@@ -42,7 +42,6 @@ export default function ListScreen() {
         clearInput={clearInput}
         currentFilters={filters}
       />
-      <List filters={filters} />
       <FilterBottomSheet
         isOpen={isFilterSheetOpen}
         onClose={handleCloseFilters}
@@ -50,6 +49,7 @@ export default function ListScreen() {
         onClearAll={handleClearAll}
         initialFilters={filters}
       />
+      <List filters={filters} />
     </View>
   );
 }
